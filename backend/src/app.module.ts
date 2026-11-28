@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { HealthController } from './health.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PostsModule } from './posts/posts.module.js';
+import { RepliesModule } from './replies/replies.module.js';
 
 @Module({
   imports: [
@@ -11,6 +12,7 @@ import { PostsModule } from './posts/posts.module.js';
     }),
     PrismaModule,
     PostsModule,
+    RepliesModule,
   ],
   controllers: [HealthController],
 })
