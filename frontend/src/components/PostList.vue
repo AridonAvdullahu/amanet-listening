@@ -14,9 +14,9 @@ const emit = defineEmits<{
 
 <template>
   <div>
-    <p class="mb-4 text-xs font-semibold tracking-widest text-neutral-500">
+    <!-- <p class="mb-4 text-xs font-semibold tracking-widest text-neutral-500">
       PUBLIC POSTS · {{ posts.length }} RESULTS
-    </p>
+    </p> -->
 
     <p v-if="!posts.length" class="py-8 text-sm text-neutral-500">
       No public posts found. Try different keywords.
