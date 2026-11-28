@@ -95,7 +95,6 @@ const handleSearch = async (keywords: string[]) => {
               v-if="selectedPost"
               :key="selectedPost.id"
               :post="selectedPost"
-              suggested-reply=""
             />
 
             <p v-else-if="posts.length" class="py-8 text-sm text-neutral-500">
