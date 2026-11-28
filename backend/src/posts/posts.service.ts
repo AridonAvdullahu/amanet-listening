@@ -20,8 +20,10 @@ export class PostsService {
     });
 
     await agent.login({
-      identifier: this.configService.getOrThrow<string>('BSKY_IDENTIFIER'),
-      password: this.configService.getOrThrow<string>('BSKY_APP_PASSWORD'),
+      identifier:
+        this.configService.getOrThrow<string>('BSKY_IDENTIFIER'),
+      password:
+        this.configService.getOrThrow<string>('BSKY_APP_PASSWORD'),
     });
 
     return agent;
@@ -31,7 +33,6 @@ export class PostsService {
     if (!this.agentPromise) {
       this.agentPromise = this.createAgent().catch((error: unknown) => {
         this.agentPromise = null;
-
         throw error;
       });
     }
@@ -39,17 +40,18 @@ export class PostsService {
     return this.agentPromise;
   };
 
-  search = async (query: string) => {
+  search = async (query: string, cursor?: string) => {
     try {
       const agent = await this.getAgent();
 
       const response = await agent.app.bsky.feed.searchPosts({
         q: query,
-        limit: 20, // I have limited to 20 in order to reduce the response size and just for demonstration
+        cursor,
+        limit: 20,
         sort: 'latest',
       });
 
-      return response.data.posts.flatMap((post) => {
+      const posts = response.data.posts.flatMap((post) => {
         if (
           !AppBskyFeedPost.isRecord(post.record) ||
           typeof post.record.text !== 'string'
@@ -59,7 +61,9 @@ export class PostsService {
 
         const postKey = post.uri.split('/').at(-1);
 
-        if (!postKey) return [];
+        if (!postKey) {
+          return [];
+        }
 
         return [
           {
@@ -74,6 +78,14 @@ export class PostsService {
           },
         ];
       });
+
+      const nextCursor = response.data.cursor;
+
+      return {
+        posts,
+        cursor:
+          nextCursor && nextCursor !== cursor ? nextCursor : null,
+      };
     } catch (error: unknown) {
       const message =
         error instanceof Error ? error.message : 'Unknown error';

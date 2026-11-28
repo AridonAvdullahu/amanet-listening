@@ -1,6 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { PostsService } from './posts.service.js';
-import { SearchPostsDto } from './dto/search-posts.dto.js';
+import { SearchPostsDto } from './dto/search-posts.dto';
+import { PostsService } from './posts.service';
 
 @Controller('posts')
 export class PostsController {
@@ -8,6 +8,6 @@ export class PostsController {
 
   @Get()
   searchPosts(@Query() query: SearchPostsDto) {
-    return this.postsService.search(query.q);
+    return this.postsService.search(query.q, query.cursor);
   }
 }
