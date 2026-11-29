@@ -18,7 +18,6 @@ publish or send messages.
 
 - Frontend: Vue 3, TypeScript, Tailwind CSS and Vite
 - Backend: NestJS and TypeScript
-- Database: MySQL with Prisma
 - Integrations: Bluesky API and Google Gemini
 - Tests: Vitest and Vue Testing Library
 
@@ -26,7 +25,6 @@ publish or send messages.
 
 - Node.js 22
 - npm
-- A running MySQL server
 - A Bluesky account with an app password
 - A Google Gemini API key
 
@@ -43,7 +41,6 @@ cp frontend/.env.example frontend/.env
 
 Configure these backend variables:
 
-- `DATABASE_URL`: MySQL connection string.
 - `BSKY_IDENTIFIER`: Bluesky account handle.
 - `BSKY_APP_PASSWORD`: Bluesky app password.
 - `GEMINI_API_KEY`: Google Gemini API key.
@@ -57,13 +54,9 @@ Keep API keys and passwords in the backend environment file.
 
 ### Backend
 
-Create the MySQL database specified in `DATABASE_URL`, then run:
-
 ```bash
 cd backend
 npm ci
-npx prisma generate
-npx prisma migrate deploy
 npm run dev
 ```
 
@@ -119,4 +112,3 @@ frontend. Set `FRONTEND_URL` to the deployed frontend origin.
 - Bluesky is the only supported source.
 - Search results depend on Bluesky's availability and pagination.
 - Replies require human review and may contain mistakes.
-- MySQL is currently used by the database health check.
